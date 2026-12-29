@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Melt & Scramble: Gooey Cheese Puzzle & Builder</title>
@@ -3041,14 +3040,8 @@
       }
     ];
 
-    var DEFAULT_LEADERBOARD = [
-      { rank: 1, name: "Chef Auguste Fromage", email: "auguste@company.com", office: "DTW", score: 2640, time: 46, timeTaken: 46, completed: 5, accuracy: 95, difficulty: "Classic (5-Pack)", date: "Nov 8, 2026", timestamp: 1794146400000 },
-      { rank: 2, name: "Auguste The Melt King (DTW)", email: "auguste@company.com", office: "DTW", score: 2850, time: 42, timeTaken: 42, completed: 5, accuracy: 100, difficulty: "Classic (5-Pack)", date: "Nov 10, 2026", timestamp: 1794328200000 },
-      { rank: 3, name: "Brioche Brie-lliant", email: "brie@company.com", office: "PHX", score: 2420, time: 55, timeTaken: 55, completed: 5, accuracy: 94, difficulty: "Classic (5-Pack)", date: "Nov 9, 2026", timestamp: 1794222000000 },
-      { rank: 4, name: "LEBRON RAYMON JAMES (PHX)", email: "brie@company.com", office: "PHX", score: 2310, time: 39, timeTaken: 39, completed: 5, accuracy: 92, difficulty: "Classic (5-Pack)", date: "Nov 11, 2026", timestamp: 1794417300000 },
-      { rank: 5, name: "Gouda_Goodness (DTW)", email: "gouda@company.com", office: "DTW", score: 2180, time: 68, timeTaken: 68, completed: 5, accuracy: 90, difficulty: "Classic (5-Pack)", date: "Nov 8, 2026", timestamp: 1794133200000 },
-      { rank: 6, name: "SourdoughSam (PHX)", email: "sam@company.com", office: "PHX", score: 1950, time: 74, timeTaken: 74, completed: 5, accuracy: 86, difficulty: "Classic (5-Pack)", date: "Nov 7, 2026", timestamp: 1794044700000 }
-    ];
+    var LEGACY_DEMO_EMAILS = ['auguste@company.com', 'brie@company.com', 'gouda@company.com', 'sam@company.com'];
+    var DEFAULT_LEADERBOARD = [];
 
     // STATE
     var activePuzzles = [];
@@ -5131,7 +5124,12 @@
         var lbRaw = localStorage.getItem('melt_scramble_leaderboard_v1');
         if (lbRaw) {
           var parsedLb = JSON.parse(lbRaw);
-          if (Array.isArray(parsedLb) && parsedLb.length > 0) leaderboardData = parsedLb;
+          if (Array.isArray(parsedLb)) {
+            leaderboardData = parsedLb.filter(function(e) {
+              var em = String((e && e.email) || '').trim().toLowerCase();
+              return LEGACY_DEMO_EMAILS.indexOf(em) === -1;
+            });
+          }
         }
         var rcRaw = localStorage.getItem('melt_scramble_recipes_v1');
         if (rcRaw) {
