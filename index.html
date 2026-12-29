@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Melt & Scramble: Gooey Cheese Puzzle & Builder</title>
@@ -227,6 +228,75 @@
       justify-content: space-between;
       gap: 16px;
       box-shadow: 0 4px 12px rgba(120, 53, 15, 0.06);
+    }
+    .difficulty-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .difficulty-label {
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #78350F;
+    }
+    .difficulty-switcher {
+      display: inline-flex;
+      background: #FDECC8;
+      border: 1.5px solid #D4A373;
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .diff-tier-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #78350F;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .diff-tier-btn:hover {
+      color: #4A200B;
+      background: rgba(255, 242, 222, 0.7);
+    }
+    .diff-tier-btn.active {
+      background: #FACC15;
+      color: #381504;
+      border-color: #B45309;
+      box-shadow: 0 1px 4px rgba(120, 53, 15, 0.15);
+    }
+    .stack-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .stack-chip {
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #FFF2DE;
+      border: 1px solid #D4A373;
+      color: #78350F;
+    }
+    .stack-chip.is-double {
+      background: #FACC15;
+      border-color: #B45309;
+      color: #381504;
+    }
+    .stack-chip.is-toast {
+      background: #FEF9C3;
+      border-color: #EAB308;
     }
     .scramble-progress-col {
       display: flex;
@@ -992,7 +1062,7 @@
     }
     .top-preview-left .sandwich-svg-box {
       width: 100%;
-      max-width: 220px;
+      max-width: 240px;
       margin: 0;
     }
     .top-preview-right {
@@ -1107,6 +1177,28 @@
       font-weight: 900;
       box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22);
       transform: scale(1.02);
+    }
+    .option-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .extras-limit-badge {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #E6CCA0;
+      background: #FFFDF7;
+      color: #78350F;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .extras-limit-badge.at-limit {
+      background: #FEF08A;
+      border-color: #CA8A04;
+      color: #4A200B;
     }
     .double-toggle {
       background: #FEF08A;
@@ -1355,6 +1447,268 @@
       color: var(--text-main);
     }
     .data-table tr:hover { background: #FFF9EE; }
+
+    /* Office Leaderboard Summary, Tabs & Podium */
+    .lb-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .lb-stats-grid { grid-template-columns: 1fr; }
+    }
+    .lb-stat-card {
+      background: #FFF9EE;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .lb-stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .lb-stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .lb-stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lb-office-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: #FDECC8;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+    }
+    .lb-office-tab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .lb-office-tab:hover { background: #FFF9EE; }
+    .lb-office-tab.active {
+      background: var(--cheese-yellow);
+      border-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+    .lb-podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) {
+      .lb-podium-grid { grid-template-columns: 1fr; }
+    }
+    .lb-podium-card {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 2px solid var(--border-warm);
+      background: #FFF9EE;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lb-podium-card.first {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FFFBEB 100%);
+      border-color: #D97706;
+    }
+    .lb-podium-card.second { border-color: #CBD5E1; }
+    .lb-podium-card.third { border-color: #F59E0B; }
+    .lb-rank-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .lb-rank-1 { background: #FACC15; color: #381504; }
+    .lb-rank-2 { background: #CBD5E1; color: #0F172A; }
+    .lb-rank-3 { background: #B45309; color: #FFFBEB; }
+    .lb-office-select {
+      padding: 10px 12px;
+      border: 2px solid var(--border-dark);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: #FFFDF7;
+      outline: none;
+    }
+    .lb-show-all-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-accent);
+      background: #FEF3C7;
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-show-all-btn:hover { background: #FDE68A; }
+
+    /* Office Leaderboard Summary, Tabs & Podium */
+    .lb-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .lb-stats-grid { grid-template-columns: 1fr; }
+    }
+    .lb-stat-card {
+      background: #FFF9EE;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .lb-stat-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .lb-stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .lb-stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lb-office-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: #FDECC8;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+    }
+    .lb-office-tab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .lb-office-tab:hover { background: #FFF9EE; }
+    .lb-office-tab.active {
+      background: var(--cheese-yellow);
+      border-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+    .lb-podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) {
+      .lb-podium-grid { grid-template-columns: 1fr; }
+    }
+    .lb-podium-card {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 2px solid var(--border-warm);
+      background: #FFF9EE;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lb-podium-card.first {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FFFBEB 100%);
+      border-color: #D97706;
+    }
+    .lb-podium-card.second { border-color: #CBD5E1; }
+    .lb-podium-card.third { border-color: #F59E0B; }
+    .lb-rank-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .lb-rank-1 { background: #FACC15; color: #381504; }
+    .lb-rank-2 { background: #CBD5E1; color: #0F172A; }
+    .lb-rank-3 { background: #B45309; color: #FFFBEB; }
+    .lb-office-select {
+      padding: 10px 12px;
+      border: 2px solid var(--border-dark);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: #FFFDF7;
+      outline: none;
+    }
+    .lb-show-all-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-accent);
+      background: #FEF3C7;
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-show-all-btn:hover { background: #FDE68A; }
 
     /* Hall of Fame - Exact Match to Screenshot */
     .hof-banner-card {
@@ -2056,6 +2410,15 @@
           </div>
         </div>
 
+        <div class="difficulty-col">
+          <span class="difficulty-label" id="difficultyDescLabel">Difficulty · Balanced 5-pack mix</span>
+          <div class="difficulty-switcher" role="group" aria-label="Word scramble difficulty">
+            <button type="button" class="diff-tier-btn" id="diffBtn-mild" onclick="setScrambleDifficulty('mild')">Mild · 1×</button>
+            <button type="button" class="diff-tier-btn active" id="diffBtn-sharp" onclick="setScrambleDifficulty('sharp')">Sharp · 1.5×</button>
+            <button type="button" class="diff-tier-btn" id="diffBtn-aged" onclick="setScrambleDifficulty('aged')">Aged · 2×</button>
+          </div>
+        </div>
+
         <div class="hud-controls-group">
           <div class="stopwatch-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2147,7 +2510,12 @@
         <p id="winSummaryText" style="font-size: 14px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;"></p>
         <p style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Incredible work! Submit your score &amp; time to the Leaderboard:</p>
         <form class="win-form" onsubmit="submitScore(event)">
-          <input type="text" class="name-input" id="playerNameInput" placeholder="Your Name or Nickname" required maxlength="25">
+          <input type="text" class="name-input" id="playerNameInput" placeholder="Display Name or Fun Nickname" required maxlength="40">
+          <select class="lb-office-select" id="playerOfficeInput" aria-label="Office location">
+            <option value="DTW">DTW</option>
+            <option value="PHX">PHX</option>
+            <option value="OTHER">Other</option>
+          </select>
           <button type="submit" class="save-score-btn">Save to Leaderboard 🏆</button>
         </form>
       </div>
@@ -2157,35 +2525,10 @@
     <section id="view-builder" class="view-panel">
       <!-- Top Bubble: Picture Top Left, Ingredients in the same bubble on the Right (Above all selections) -->
       <div class="top-preview-bubble">
-        <div class="top-preview-left">
-          <!-- Vector Grilled Cheese Sandwich with cut half & cheese drip -->
-          <div class="sandwich-svg-box">
-            <svg viewBox="0 0 160 140" style="width: 100%; height: auto; filter: drop-shadow(0 8px 16px rgba(120,53,15,0.22));">
-              <defs>
-                <clipPath id="toastFaceClip">
-                  <path d="M 38 28 C 42 26 48 26 53 28 L 128 44 C 133 45 135 50 131 54 L 58 106 C 54 109 48 107 46 102 L 34 36 C 33 31 35 28 38 28 Z"/>
-                </clipPath>
-              </defs>
-              <!-- Bottom Crust -->
-              <path d="M 26 38 L 26 104 C 26 108 29 111 33 111 L 48 108 L 56 116 C 60 120 66 118 69 114 L 134 58 C 138 55 138 49 134 46 L 126 42 L 38 24 C 31 22 26 27 26 35 Z" fill="#55280E" stroke="#3F1D0A" stroke-width="3" stroke-linejoin="round"/>
-              <!-- Side Crust Bread Wall -->
-              <path d="M 28 38 L 28 102 C 28 105 31 107 34 106 L 46 102 L 46 34 Z" fill="#6E3310"/>
-              <!-- Molten Gooey Cheese Drips -->
-              <path d="M 36 84 Q 42 98 48 104 C 50 114 52 130 57 130 C 62 130 64 116 68 106 C 72 106 76 124 81 124 C 86 124 88 110 94 100 Q 114 84 126 64 C 130 58 128 54 124 56 Q 104 74 82 86 Q 58 94 36 84 Z" fill="#FFBA10" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
-              <!-- Glossy Highlights -->
-              <ellipse cx="57" cy="122" rx="2.5" ry="4" fill="#FFF59E" />
-              <ellipse cx="81" cy="116" rx="2.2" ry="3.5" fill="#FFF59E" />
-              <!-- Top Toasted Bread Face -->
-              <path id="breadFacePath" d="M 38 28 C 42 26 48 26 53 28 L 128 44 C 133 45 135 50 131 54 L 58 106 C 54 109 48 107 46 102 L 34 36 C 33 31 35 28 38 28 Z" fill="#ECA836" stroke="#4A200B" stroke-width="3.5" stroke-linejoin="round"/>
-              <!-- Clipped Grill Marks -->
-              <g clip-path="url(#toastFaceClip)">
-                <line x1="15" y1="36" x2="145" y2="48" stroke="#7A360E" stroke-width="5" stroke-linecap="round" />
-                <line x1="15" y1="52" x2="145" y2="64" stroke="#7A360E" stroke-width="5" stroke-linecap="round" />
-                <line x1="15" y1="68" x2="140" y2="80" stroke="#7A360E" stroke-width="5" stroke-linecap="round" />
-                <line x1="15" y1="84" x2="125" y2="95" stroke="#7A360E" stroke-width="5" stroke-linecap="round" />
-              </g>
-            </svg>
-          </div>
+        <div class="top-preview-left" style="flex-direction: column;">
+          <!-- Live Stacked Cross-Section Grilled Cheese Preview -->
+          <div class="sandwich-svg-box" id="stackedSandwichPreviewMount"></div>
+          <div class="stack-meta-chips" id="stackMetaChips"></div>
         </div>
 
         <div class="top-preview-right">
@@ -2238,6 +2581,7 @@
         <div class="builder-section">
           <div class="section-title">
             <span>3. Gourmet Extras</span>
+            <span class="extras-limit-badge" id="extrasLimitBadge">1 / 4 max</span>
           </div>
           <div class="options-grid" id="extrasGrid"></div>
         </div>
@@ -2358,21 +2702,42 @@
     <!-- TAB 4: LEADERBOARD -->
     <section id="view-leaderboard" class="view-panel">
       <div class="data-table-card">
-        <h2 style="font-family: 'Shrikhand', cursive; font-size: 24px; color: var(--text-dark); margin-bottom: 12px;">🧀 Cheese Scramble Leaderboard</h2>
+        <div style="margin-bottom: 14px;">
+          <h2 style="font-family: 'Shrikhand', cursive; font-size: 24px; color: var(--text-dark); margin-bottom: 4px;">Office Cheese Leaderboard</h2>
+        </div>
+
+        <div class="lb-stats-grid" id="leaderboardStatsGrid"></div>
+
+        <div class="lb-toolbar">
+          <div class="lb-office-tabs" role="tablist" aria-label="Filter leaderboard by office">
+            <button type="button" class="lb-office-tab active" data-office="ALL" onclick="setLeaderboardOffice('ALL')">All Coworkers</button>
+            <button type="button" class="lb-office-tab" data-office="DTW" onclick="setLeaderboardOffice('DTW')">DTW Office</button>
+            <button type="button" class="lb-office-tab" data-office="PHX" onclick="setLeaderboardOffice('PHX')">PHX Office</button>
+          </div>
+          <span id="leaderboardCountLabel" style="font-size: 12px; font-weight: 700; color: var(--text-muted);"></span>
+        </div>
+
+        <div class="lb-podium-grid" id="leaderboardPodium"></div>
+
         <div style="overflow-x: auto;">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Rank</th>
-                <th>Player Name</th>
-                <th>Score</th>
-                <th>Time (Seconds)</th>
+                <th>Coworker</th>
+                <th>Difficulty</th>
+                <th>Personal Best</th>
+                <th>Fastest Time</th>
                 <th>Accuracy</th>
-                <th>Date</th>
+                <th>Runs</th>
+                <th>Best Run Date</th>
               </tr>
             </thead>
             <tbody id="leaderboardTableBody"></tbody>
           </table>
+        </div>
+        <div id="leaderboardShowAllWrap" style="text-align: center; margin-top: 12px; display: none;">
+          <button type="button" class="lb-show-all-btn" id="leaderboardShowAllBtn" onclick="toggleLeaderboardShowAll()">Show All Coworkers</button>
         </div>
       </div>
     </section>
@@ -2463,14 +2828,85 @@
       { id: 'cheddar', word: 'CHEDDAR', scrambled: 'DDACHER', origin: 'Somerset, England', fact: 'World’s most popular cheese, traditionally cave-aged!' },
       { id: 'gruyere', word: 'GRUYERE', scrambled: 'REYERUG', origin: 'Fribourg, Switzerland', fact: 'The supreme Swiss melting cheese with nutty undertones.' },
       { id: 'gouda', word: 'GOUDA', scrambled: 'DUAGO', origin: 'South Holland, Netherlands', fact: 'Develops crunchy savory tyrosine crystals when aged!' },
-      { id: 'mozzarella', word: 'MOZZARELLA', scrambled: 'LLAMAREZMO', origin: 'Campania, Italy', fact: 'Famous stretched-curd cheese with incomparable elasticity.' },
+      { id: 'mozzarella', word: 'MOZZARELLA', scrambled: 'LLAZAREZMO', origin: 'Campania, Italy', fact: 'Famous stretched-curd cheese with incomparable elasticity.' },
       { id: 'brie', word: 'BRIE', scrambled: 'EIRB', origin: 'Île-de-France, France', fact: 'The Queen of Cheeses with an edible bloomy white rind.' },
       { id: 'havarti', word: 'HAVARTI', scrambled: 'TRAVIHA', origin: 'Denmark', fact: 'Buttery Danish cheese riddled with lace-like irregular holes.' },
       { id: 'provolone', word: 'PROVOLONE', scrambled: 'VOLONEPOR', origin: 'Po Valley, Italy', fact: 'Smooth stringy melt hung in giant pear shapes.' },
       { id: 'fontina', word: 'FONTINA', scrambled: 'TANOINF', origin: 'Aosta Valley, Italy', fact: 'Alpine melt masterpiece used in authentic fonduta.' },
       { id: 'manchego', word: 'MANCHEGO', scrambled: 'HEGMANOC', origin: 'La Mancha, Spain', fact: 'Sheep milk cheese featured in Don Quixote.' },
-      { id: 'asiago', word: 'ASIAGO', scrambled: 'GAOIAS', origin: 'Veneto, Italy', fact: 'Crafted on the high alpine Asiago plateau.' }
+      { id: 'asiago', word: 'ASIAGO', scrambled: 'GAOIAS', origin: 'Veneto, Italy', fact: 'Crafted on the high alpine Asiago plateau.' },
+      { id: 'parmesan', word: 'PARMESAN', scrambled: 'RAMPSANE', origin: 'Parma, Italy', fact: 'Italian banks historically accepted Parmigiano wheels as loan collateral!' },
+      { id: 'raclette', word: 'RACLETTE', scrambled: 'TTECLARE', origin: 'Valais, Switzerland', fact: 'French for "to scrape"—the campfire melt champion.' },
+      { id: 'burrata', word: 'BURRATA', scrambled: 'TARUABR', origin: 'Puglia, Italy', fact: 'Its name comes from "burro", the Italian word for butter!' },
+      { id: 'taleggio', word: 'TALEGGIO', scrambled: 'GIOLEGAT', origin: 'Lombardy, Italy', fact: 'Cured in humid alpine sea-salt caves with pinkish blooms.' },
+      { id: 'halloumi', word: 'HALLOUMI', scrambled: 'LOHAIMLU', origin: 'Cyprus', fact: 'High melting point cheese that gets crispy right on the grill!' },
+      { id: 'camembert', word: 'CAMEMBERT', scrambled: 'TREBMAMEC', origin: 'Normandy, France', fact: 'Packed in iconic circular thin wooden poplar boxes.' },
+      { id: 'gorgonzola', word: 'GORGONZOLA', scrambled: 'ZONLAGOROG', origin: 'Milan, Italy', fact: 'One of the oldest blue cheeses, dating back to 879 AD!' },
+      { id: 'ricotta', word: 'RICOTTA', scrambled: 'TACROTI', origin: 'Rome, Italy', fact: 'Literally means "recooked"—fluffy fresh whey delicacy.' },
+      { id: 'emmental', word: 'EMMENTAL', scrambled: 'TALEEMNM', origin: 'Emme Valley, Switzerland', fact: 'A single authentic wheel can weigh up to 260 pounds!' },
+      { id: 'pecorino', word: 'PECORINO', scrambled: 'RINOCPEO', origin: 'Lazio & Tuscany, Italy', fact: 'Rationed to Roman legionnaires as high-energy fuel.' },
+      { id: 'edam', word: 'EDAM', scrambled: 'DMEA', origin: 'North Holland, Netherlands', fact: 'Mild, nutty Dutch classic sealed in red wax for sea voyages!' },
+      { id: 'feta', word: 'FETA', scrambled: 'EAFT', origin: 'Greece', fact: 'Authentic Feta must contain at least 70% sheep’s milk!' },
+      { id: 'colby', word: 'COLBY', scrambled: 'OBCLY', origin: 'Colby, Wisconsin, USA', fact: 'Milder American cousin of cheddar washed in cold water.' },
+      { id: 'quark', word: 'QUARK', scrambled: 'URQAK', origin: 'Germany / Central Europe', fact: 'Smooth, spoonable fresh cheese between yogurt and cream cheese!' },
+      { id: 'swiss', word: 'SWISS', scrambled: 'WSSIS', origin: 'Switzerland / USA', fact: 'Sweet, nutty alpine cheese famous for round CO₂ "eyes"!' },
+      { id: 'paneer', word: 'PANEER', scrambled: 'AERNEP', origin: 'India', fact: 'Acid-set fresh cheese that holds its shape and never melts in curry!' },
+      { id: 'comte', word: 'COMTE', scrambled: 'OTCME', origin: 'Jura Mountains, France', fact: 'Each wheel uses ~100 gallons of raw mountain cow’s milk!' },
+      { id: 'chevre', word: 'CHEVRE', scrambled: 'HVEERC', origin: 'Loire Valley, France', fact: 'Tart, creamy fresh goat cheese—literally French for "goat"!' },
+      { id: 'oaxaca', word: 'OAXACA', scrambled: 'CXAAOA', origin: 'Oaxaca, Mexico', fact: 'Braided Mexican melting cheese that peels into silky ribbons!' },
+      { id: 'cotija', word: 'COTIJA', scrambled: 'OIATJC', origin: 'Michoacán, Mexico', fact: 'Hard, salty, crumbly Mexican cheese often compared to Parmesan!' },
+      { id: 'stilton', word: 'STILTON', scrambled: 'NLOITST', origin: 'East Midlands, England', fact: 'By law, official Stilton cannot be made inside the village of Stilton!' },
+      { id: 'muenster', word: 'MUENSTER', scrambled: 'ENTRSMUE', origin: 'United States', fact: 'Its signature orange edge comes from natural annatto seeds!' },
+      { id: 'danablu', word: 'DANABLU', scrambled: 'UALNBDA', origin: 'Denmark', fact: 'Sharp, creamy Danish blue developed as a cow’s-milk take on Roquefort.' },
+      { id: 'jarlsberg', word: 'JARLSBERG', scrambled: 'RGLABJERS', origin: 'Norway', fact: 'Mild, nutty holey cheese whose recipe remains a guarded secret!' },
+      { id: 'limburger', word: 'LIMBURGER', scrambled: 'GRREULIMB', origin: 'Belgium / Germany', fact: 'Famous pungent washed-rind cheese with rich, savory depth!' },
+      { id: 'roquefort', word: 'ROQUEFORT', scrambled: 'OTFREROQU', origin: 'Roquefort-sur-Soulzon, France', fact: 'Must be aged inside the natural limestone Combalou caves!' },
+      { id: 'mascarpone', word: 'MASCARPONE', scrambled: 'PNROEMASCA', origin: 'Lombardy, Italy', fact: 'Ultra-rich Italian triple-cream cheese that powers tiramisu!' },
+      { id: 'coulommiers', word: 'COULOMMIERS', scrambled: 'OMERLISCMUO', origin: 'Seine-et-Marne, France', fact: 'Older, thicker cousin of Brie that stays extra gooey inside!' },
+      { id: 'american', word: 'AMERICAN', scrambled: 'NRAIEACM', origin: 'United States', fact: 'Engineered to melt into pure liquid velvet without ever separating!' }
     ];
+
+    var DIFFICULTY_TIERS = {
+      mild: {
+        id: 'mild',
+        name: 'Mild',
+        label: 'Mild (1x)',
+        multiplier: 1,
+        letterPoints: 50,
+        wordBonus: 200,
+        desc: 'Classics (4–8 letters) · Clues open',
+        cheeseIds: ['brie', 'edam', 'feta', 'colby', 'gouda', 'quark', 'swiss', 'asiago', 'paneer', 'cheddar', 'ricotta', 'havarti', 'american'],
+        defaultShowHint: true,
+        hideOriginUntilSolved: false,
+        hintPenalty: 0
+      },
+      sharp: {
+        id: 'sharp',
+        name: 'Sharp',
+        label: 'Sharp (1.5x)',
+        multiplier: 1.5,
+        letterPoints: 75,
+        wordBonus: 300,
+        desc: 'Bistro & global (5–8 letters) · Free clues',
+        cheeseIds: ['comte', 'chevre', 'oaxaca', 'cotija', 'stilton', 'gruyere', 'fontina', 'burrata', 'muenster', 'parmesan', 'manchego', 'pecorino', 'emmental'],
+        defaultShowHint: false,
+        hideOriginUntilSolved: false,
+        hintPenalty: 0
+      },
+      aged: {
+        id: 'aged',
+        name: 'Aged',
+        label: 'Aged (2x)',
+        multiplier: 2,
+        letterPoints: 100,
+        wordBonus: 400,
+        desc: 'Artisan (7–11 letters) · Blind mode',
+        cheeseIds: ['danablu', 'raclette', 'taleggio', 'halloumi', 'provolone', 'camembert', 'jarlsberg', 'limburger', 'roquefort', 'mozzarella', 'gorgonzola', 'mascarpone', 'coulommiers'],
+        defaultShowHint: false,
+        hideOriginUntilSolved: true,
+        hintPenalty: 50
+      }
+    };
 
     var CARBS_LIST = [
       { id: 'white', name: 'White Bread' },
@@ -2606,15 +3042,24 @@
     ];
 
     var DEFAULT_LEADERBOARD = [
-      { rank: 1, name: "Chef Auguste Fromage", score: 2850, time: 42, timeTaken: 42, completed: 5, accuracy: 100, date: "Nov 10, 2026" },
-      { rank: 2, name: "Brioche Brie-lliant", score: 2420, time: 55, timeTaken: 55, completed: 5, accuracy: 94, date: "Nov 9, 2026" },
-      { rank: 3, name: "Gouda_Goodness", score: 2180, time: 68, timeTaken: 68, completed: 5, accuracy: 90, date: "Nov 8, 2026" },
-      { rank: 4, name: "SourdoughSam", score: 1950, time: 74, timeTaken: 74, completed: 5, accuracy: 86, date: "Nov 7, 2026" }
+      { rank: 1, name: "Chef Auguste Fromage", email: "auguste@company.com", office: "DTW", score: 2640, time: 46, timeTaken: 46, completed: 5, accuracy: 95, difficulty: "Classic (5-Pack)", date: "Nov 8, 2026", timestamp: 1794146400000 },
+      { rank: 2, name: "Auguste The Melt King (DTW)", email: "auguste@company.com", office: "DTW", score: 2850, time: 42, timeTaken: 42, completed: 5, accuracy: 100, difficulty: "Classic (5-Pack)", date: "Nov 10, 2026", timestamp: 1794328200000 },
+      { rank: 3, name: "Brioche Brie-lliant", email: "brie@company.com", office: "PHX", score: 2420, time: 55, timeTaken: 55, completed: 5, accuracy: 94, difficulty: "Classic (5-Pack)", date: "Nov 9, 2026", timestamp: 1794222000000 },
+      { rank: 4, name: "LEBRON RAYMON JAMES (PHX)", email: "brie@company.com", office: "PHX", score: 2310, time: 39, timeTaken: 39, completed: 5, accuracy: 92, difficulty: "Classic (5-Pack)", date: "Nov 11, 2026", timestamp: 1794417300000 },
+      { rank: 5, name: "Gouda_Goodness (DTW)", email: "gouda@company.com", office: "DTW", score: 2180, time: 68, timeTaken: 68, completed: 5, accuracy: 90, difficulty: "Classic (5-Pack)", date: "Nov 8, 2026", timestamp: 1794133200000 },
+      { rank: 6, name: "SourdoughSam (PHX)", email: "sam@company.com", office: "PHX", score: 1950, time: 74, timeTaken: 74, completed: 5, accuracy: 86, difficulty: "Classic (5-Pack)", date: "Nov 7, 2026", timestamp: 1794044700000 }
     ];
 
     // STATE
     var activePuzzles = [];
     var scrambleScore = 0;
+    var selectedDifficulty = (function() {
+      try {
+        var d = localStorage.getItem('melt_scramble_difficulty');
+        if (d === 'mild' || d === 'sharp' || d === 'aged') return d;
+      } catch (e) {}
+      return 'sharp';
+    })();
     var correctPlacements = 0;
     var totalAttempts = 0;
     var timerSeconds = 0;
@@ -2633,6 +3078,10 @@
 
     var hallOfFame = [];
     var leaderboardData = [];
+    var currentLeaderboardOffice = 'ALL';
+    var showAllLeaderboardRows = false;
+    var currentLeaderboardOffice = 'ALL';
+    var showAllLeaderboardRows = false;
 
     // AUDIO HELPER
     function getAudioContext() {
@@ -2898,15 +3347,46 @@
       }
     }
 
+    function getDifficultyMeta() {
+      return DIFFICULTY_TIERS[selectedDifficulty] || DIFFICULTY_TIERS.sharp;
+    }
+
+    function updateDifficultyUI() {
+      var meta = getDifficultyMeta();
+      ['mild', 'sharp', 'aged'].forEach(function(id) {
+        var btn = document.getElementById('diffBtn-' + id);
+        if (btn) btn.classList.toggle('active', id === selectedDifficulty);
+      });
+      var descEl = document.getElementById('difficultyDescLabel');
+      if (descEl) descEl.innerText = 'Difficulty · ' + meta.desc;
+    }
+
+    function setScrambleDifficulty(tier) {
+      if (!DIFFICULTY_TIERS[tier]) return;
+      selectedDifficulty = tier;
+      try {
+        if (window.localStorage) localStorage.setItem('melt_scramble_difficulty', tier);
+      } catch (err) {}
+      playSnapSound();
+      updateDifficultyUI();
+      initPuzzles();
+      showToast('Switched to ' + DIFFICULTY_TIERS[tier].label + '!');
+    }
+
     // PUZZLES INIT
     function initPuzzles() {
-      var shuffled = CHEESE_POOL.slice().sort(function() { return 0.5 - Math.random(); });
+      updateDifficultyUI();
+      var meta = getDifficultyMeta();
+      var pool = CHEESE_POOL.filter(function(c) { return meta.cheeseIds.indexOf(c.id) !== -1; });
+      var shuffled = pool.sort(function() { return 0.5 - Math.random(); });
       activePuzzles = shuffled.slice(0, 5).map(function(item, idx) {
         return {
           idx: idx,
           cheese: item,
           placed: new Array(item.word.length).fill(null),
-          solved: false
+          solved: false,
+          hintOpen: !!meta.defaultShowHint,
+          hintUsed: false
         };
       });
       scrambleScore = 0;
@@ -2943,9 +3423,18 @@
         card.className = 'puzzle-card' + (p.solved ? ' solved-card' : '');
         card.id = 'puzzleCard-' + pIdx;
 
+        var tierMeta = getDifficultyMeta();
+        var clueLabel = p.hintOpen
+          ? 'Hide Clue'
+          : (tierMeta.hintPenalty > 0 && !p.hintUsed && !p.solved ? ('Clue (−' + tierMeta.hintPenalty + ')') : 'Clue');
+        var originText = (tierMeta.hideOriginUntilSolved && !p.solved)
+          ? 'Blind mode · Origin &amp; fact revealed when solved'
+          : ('Origin: ' + p.cheese.origin);
+
         var header = document.createElement('div');
         header.className = 'puzzle-header';
-        header.innerHTML = '<span class="puzzle-num">Puzzle #' + (pIdx + 1) + (p.solved ? ' ✓ Solved (' + p.cheese.word + ')' : '') + '</span>' +
+        header.innerHTML = '<div><span class="puzzle-num">Puzzle #' + (pIdx + 1) + (p.solved ? ' ✓ Solved (' + p.cheese.word + ')' : '') + '</span>' +
+          '<div style="font-size:11px;color:#78350F;font-weight:700;margin-top:2px;">' + originText + '</div></div>' +
           '<div class="puzzle-header-actions">' +
             '<button class="hint-btn" id="clueBtn-' + pIdx + '" onclick="toggleHint(' + pIdx + ')">' +
               '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -2953,12 +3442,12 @@
                 '<path d="M9 18h6"></path>' +
                 '<path d="M10 22h4"></path>' +
               '</svg>' +
-              '<span>Clue</span>' +
+              '<span>' + clueLabel + '</span>' +
             '</button>' +
           '</div>';
 
         var hintBox = document.createElement('div');
-        hintBox.className = 'hint-box';
+        hintBox.className = 'hint-box' + (p.hintOpen ? ' open' : '');
         hintBox.id = 'hintBox-' + pIdx;
         hintBox.innerHTML = '<strong>Origin:</strong> ' + p.cheese.origin + '<br><strong>Fact:</strong> ' + p.cheese.fact;
 
@@ -3061,14 +3550,22 @@
     }
 
     function toggleHint(pIdx) {
+      var p = activePuzzles[pIdx];
+      if (!p) return;
+      var meta = getDifficultyMeta();
+      if (!p.hintOpen && !p.hintUsed && !p.solved && meta.hintPenalty > 0) {
+        scrambleScore = Math.max(0, scrambleScore - meta.hintPenalty);
+        p.hintUsed = true;
+        updateScoreDisplay();
+        showToast('Clue peeked (−' + meta.hintPenalty + ' pts)');
+      }
+      p.hintOpen = !p.hintOpen;
       var box = document.getElementById('hintBox-' + pIdx);
       var btn = document.getElementById('clueBtn-' + pIdx);
-      if (box) {
-        var isOpen = box.classList.toggle('open');
-        if (btn) {
-          var lbl = btn.querySelector('span');
-          if (lbl) lbl.innerText = isOpen ? 'Hide Clue' : 'Clue';
-        }
+      if (box) box.classList.toggle('open', p.hintOpen);
+      if (btn) {
+        var lbl = btn.querySelector('span');
+        if (lbl) lbl.innerText = p.hintOpen ? 'Hide Clue' : 'Clue';
       }
     }
 
@@ -3287,16 +3784,17 @@
         totalAttempts++;
         var correctChar = p.cheese.word[targetSlotIndex];
         if (currentDrag.char === correctChar) {
+          var tierMeta = getDifficultyMeta();
           correctPlacements++;
           p.placed[targetSlotIndex] = currentDrag.char;
-          scrambleScore += 50;
+          scrambleScore += tierMeta.letterPoints;
           playSnapSound();
-          showToast('🧀 Cheese snapped in place! +50');
+          showToast('🧀 Cheese snapped in place! +' + tierMeta.letterPoints);
           if (p.placed.join('') === p.cheese.word) {
             p.solved = true;
-            scrambleScore += 150;
+            scrambleScore += tierMeta.wordBonus;
             playSolvedChime();
-            showToast('⭐ ' + p.cheese.word + ' solved! +150 bonus');
+            showToast('⭐ ' + p.cheese.word + ' solved! +' + tierMeta.wordBonus + ' bonus');
           }
           updateScoreDisplay();
           renderAllPuzzles();
@@ -3338,7 +3836,8 @@
         timerRunning = false;
         var summaryEl = document.getElementById('winSummaryText');
         if (summaryEl) {
-          summaryEl.innerText = 'Score: ' + scrambleScore + ' pts • Time: ' + Math.max(1, timerSeconds) + 's • Accuracy: ' + getCurrentAccuracyPct() + '%';
+          var doneTier = getDifficultyMeta();
+          summaryEl.innerText = 'Score: ' + scrambleScore + ' pts • Time: ' + Math.max(1, timerSeconds) + 's • Accuracy: ' + getCurrentAccuracyPct() + '% • ' + doneTier.label;
         }
         var win = document.getElementById('winBanner');
         if (win) win.classList.add('active');
@@ -3346,35 +3845,50 @@
       }
     }
 
-    // SUBMIT SCORE (SHEET 2: LEADERBOARD)
+    // SUBMIT SCORE (SHEET 2: LEADERBOARD — appends every run, never overwrites history)
     function submitScore(e) {
       e.preventDefault();
       var nameEl = document.getElementById('playerNameInput');
+      var officeEl = document.getElementById('playerOfficeInput');
       var name = (nameEl && nameEl.value.trim()) || 'Anonymous';
+      var email = (activeUserEmail || '').trim().toLowerCase();
+      var office = (officeEl && officeEl.value.trim().toUpperCase()) || '';
       var finalSecs = Math.max(1, Number(timerSeconds) || 0);
       var finalAccuracy = getCurrentAccuracyPct();
       var cleanDate = formatCleanDate(new Date());
+      var nowTs = Date.now();
+
+      try {
+        if (window.localStorage) {
+          if (name) localStorage.setItem('melt_scramble_player_name', name);
+          if (email) localStorage.setItem('melt_scramble_player_email', email);
+          if (office) localStorage.setItem('melt_scramble_player_office', office);
+        }
+      } catch (err) {}
 
       var entry = {
         rank: leaderboardData.length + 1,
         name: name,
+        email: email,
+        office: office,
         score: Number(scrambleScore) || 0,
         time: finalSecs,
         timeTaken: finalSecs,
         completed: 5,
         puzzlesCompleted: 5,
         accuracy: finalAccuracy,
-        date: cleanDate
+        difficulty: getDifficultyMeta().label,
+        date: cleanDate,
+        timestamp: nowTs
       };
-      leaderboardData.unshift(entry);
+      leaderboardData.push(entry);
       saveLocalState();
-      if (nameEl) nameEl.value = '';
-      showToast('Score saved to Leaderboard!');
+      showToast('Score saved to the Office Leaderboard!');
 
-      // Sync to Google Apps Script
+      // Sync to Google Apps Script (always appends a new row)
       if (window.google && google.script && google.script.run) {
         google.script.run
-          .withSuccessHandler(function() { showToast('✓ Synced with Leaderboard'); })
+          .withSuccessHandler(function() { showToast('✓ Run appended to Google Sheet'); })
           .saveScore(entry);
       }
 
@@ -3410,15 +3924,23 @@
         });
       }
 
-      // Extras
+      // Extras (max 4 add-ons)
+      var extrasLimitBadge = document.getElementById('extrasLimitBadge');
+      if (extrasLimitBadge) {
+        extrasLimitBadge.innerText = selectedExtras.length + ' / 4 max';
+        extrasLimitBadge.classList.toggle('at-limit', selectedExtras.length >= 4);
+      }
       var extrasEl = document.getElementById('extrasGrid');
       if (extrasEl) {
         extrasEl.innerHTML = '';
         EXTRAS_LIST.forEach(function(ex) {
           var isSel = selectedExtras.indexOf(ex.id) !== -1;
+          var isAtLimit = !isSel && selectedExtras.length >= 4;
           var btn = document.createElement('button');
           btn.className = 'option-pill' + (isSel ? ' active' : '');
           btn.innerText = ex.name;
+          btn.disabled = isAtLimit;
+          if (isAtLimit) btn.title = 'Remove an extra to pick another (max 4)';
           btn.onclick = function() { toggleExtra(ex.id); };
           extrasEl.appendChild(btn);
         });
@@ -3471,6 +3993,10 @@
       if (idx !== -1) {
         selectedExtras.splice(idx, 1);
       } else {
+        if (selectedExtras.length >= 4) {
+          showToast('Max 4 gourmet extras! Remove one to swap.');
+          return;
+        }
         selectedExtras.push(id);
       }
       initBuilder();
@@ -3481,16 +4007,231 @@
       initBuilder();
     }
 
+    function blendHexColor(hexA, hexB, ratio) {
+      var a = hexA.replace('#', '');
+      var b = hexB.replace('#', '');
+      var r = Math.round(parseInt(a.slice(0,2),16) + (parseInt(b.slice(0,2),16) - parseInt(a.slice(0,2),16)) * ratio);
+      var g = Math.round(parseInt(a.slice(2,4),16) + (parseInt(b.slice(2,4),16) - parseInt(a.slice(2,4),16)) * ratio);
+      var bl = Math.round(parseInt(a.slice(4,6),16) + (parseInt(b.slice(4,6),16) - parseInt(a.slice(4,6),16)) * ratio);
+      return '#' + r.toString(16).padStart(2,'0') + g.toString(16).padStart(2,'0') + bl.toString(16).padStart(2,'0');
+    }
+
+    function renderStackedSandwichSvg() {
+      var mount = document.getElementById('stackedSandwichPreviewMount');
+      var chips = document.getElementById('stackMetaChips');
+      if (!mount) return;
+
+      var toastPalettes = {
+        1: { light: '#FFF4CC', mid: '#F6E2A2', edge: '#C9A25B', grill: '#C79A4A' },
+        2: { light: '#FDE89E', mid: '#F2C96B', edge: '#B68033', grill: '#A66320' },
+        3: { light: '#F8D06B', mid: '#E8A838', edge: '#965416', grill: '#803E0E' },
+        4: { light: '#ECA836', mid: '#D1821E', edge: '#75380C', grill: '#5C2908' },
+        5: { light: '#C8781E', mid: '#9A4B10', edge: '#4E2006', grill: '#381504' }
+      };
+      var breadStyles = {
+        white: { crust: '#8A4E1A', tint: '#FFF4DC', arch: 18, height: 28 },
+        rye: { crust: '#472512', tint: '#8C5B38', arch: 15, height: 28, marbled: true },
+        sourdough: { crust: '#6E3B16', tint: '#F5DFBA', arch: 22, height: 30 },
+        focaccia: { crust: '#8C5820', tint: '#F0CF8E', arch: 7, height: 32, dimples: true, square: true },
+        ciabatta: { crust: '#7A471E', tint: '#F3DFC1', arch: 5, height: 27, square: true },
+        brioche: { crust: '#8D4912', tint: '#FCD574', arch: 24, height: 32 },
+        gluten_free: { crust: '#7D5128', tint: '#E8CFA8', arch: 12, height: 26, seeds: true }
+      };
+      var cheeseStyles = {
+        american: { fill: '#FACC15', shade: '#EAB308', stroke: '#B45309' },
+        swiss: { fill: '#FEF3C7', shade: '#FDE68A', stroke: '#B4882D', holes: true },
+        cheddar: { fill: '#F59E0B', shade: '#D97706', stroke: '#92400E' },
+        gruyere: { fill: '#F7DC88', shade: '#E0B94D', stroke: '#8F6B1E' },
+        mozzarella: { fill: '#FFFDF7', shade: '#F5EFE0', stroke: '#BFA982' },
+        gouda: { fill: '#F0B443', shade: '#D1871B', stroke: '#7C420A' },
+        provolone: { fill: '#FAF2DC', shade: '#E6D6AE', stroke: '#A68E5C' },
+        brie: { fill: '#FFFBEF', shade: '#EFE6CD', stroke: '#C8B894', rind: true },
+        pepper_jack: { fill: '#F9F3DF', shade: '#E8DEC0', stroke: '#A89668', flecks: true },
+        fontina: { fill: '#F7E19C', shade: '#E3C167', stroke: '#947122' },
+        muenster: { fill: '#FCF3D9', shade: '#EAD8A7', stroke: '#C26119', orangeEdge: true },
+        havarti: { fill: '#FDF3CC', shade: '#EEDB96', stroke: '#A98A35', holes: true },
+        monterey_jack: { fill: '#FAF6E8', shade: '#E7DFC5', stroke: '#A99B74' },
+        manchego: { fill: '#F2D679', shade: '#D8B34A', stroke: '#8F6D19' }
+      };
+      var butterSheens = {
+        salted: { sheen: 'rgba(255,251,235,0.5)', type: 'salt' },
+        unsalted: { sheen: 'rgba(255,248,214,0.35)', type: '' },
+        garlic: { sheen: 'rgba(254,240,138,0.45)', type: 'garlic' },
+        truffle: { sheen: 'rgba(217,199,158,0.38)', type: 'truffle' },
+        mayo: { sheen: 'rgba(255,255,255,0.58)', type: 'mayo' }
+      };
+      function extraH(id) {
+        if (id === 'bacon' || id === 'tomato' || id === 'avocado' || id === 'mushrooms') return 11;
+        if (id === 'fig_jam' || id === 'mango_chutney' || id === 'dijon' || id === 'hot_honey') return 6;
+        return 9;
+      }
+
+      var t = Math.max(1, Math.min(5, Number(selectedToast) || 4));
+      var tp = toastPalettes[t];
+      var b = breadStyles[selectedCarb] || breadStyles.rye;
+      var bt = butterSheens[selectedButter] || butterSheens.salted;
+      var breadTop = blendHexColor(b.tint, tp.light, 0.42 + t * 0.08);
+      var breadBot = blendHexColor(b.tint, tp.mid, 0.5 + t * 0.09);
+      var crust = blendHexColor(b.crust, tp.edge, 0.35 + t * 0.06);
+
+      var cheeses = selectedCheeses.length > 0 ? selectedCheeses : ['american'];
+      var chThick = isDoubleCheese ? 15 : 10;
+      var layers = [{ kind: 'cheese', id: cheeses[0], h: chThick, idx: 0 }];
+      selectedExtras.forEach(function(eId, idx) { layers.push({ kind: 'extra', id: eId, h: extraH(eId), idx: idx }); });
+      for (var ci = 1; ci < cheeses.length; ci++) layers.push({ kind: 'cheese', id: cheeses[ci], h: chThick, idx: ci });
+      if (isDoubleCheese && cheeses.length === 1) layers.push({ kind: 'cheese', id: cheeses[0], h: chThick - 2, idx: 1 });
+
+      var stackH = layers.reduce(function(sum, l) { return sum + l.h; }, 0);
+      var w = 260, botH = 22, topH = b.height, topM = t >= 3 ? 38 : 22, botM = 26;
+      var vh = Math.max(198, botH + stackH + topH + topM + botM);
+      var botY = vh - botM - botH;
+      var curY = botY;
+      layers.forEach(function(l) { curY -= l.h; l.y = curY; });
+      var topY = curY - topH;
+      var r = b.square ? 8 : 14;
+      var topPath = 'M ' + (28+r) + ' ' + (topY+topH) + ' L ' + (232-r) + ' ' + (topY+topH) +
+        ' Q 234 ' + (topY+topH-4) + ' 230 ' + (topY+topH*0.48) +
+        ' Q 235 ' + (topY+2) + ' 187 ' + (topY-b.arch*0.55) +
+        ' Q 130 ' + (topY-b.arch) + ' 73 ' + (topY-b.arch*0.55) +
+        ' Q 25 ' + (topY+2) + ' 30 ' + (topY+topH*0.48) +
+        ' Q 26 ' + (topY+topH-4) + ' ' + (28+r) + ' ' + (topY+topH) + ' Z';
+
+      var svg = '<svg viewBox="0 0 ' + w + ' ' + vh + '" style="width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(120,53,15,0.2));">' +
+        '<defs>' +
+          '<linearGradient id="saTopGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="' + breadTop + '"/><stop offset="100%" stop-color="' + breadBot + '"/></linearGradient>' +
+          '<linearGradient id="saBotGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="' + breadBot + '"/><stop offset="100%" stop-color="' + crust + '"/></linearGradient>' +
+          '<clipPath id="saTopClip"><path d="' + topPath + '"/></clipPath>' +
+        '</defs>';
+
+      if (t >= 3) {
+        var op = t === 5 ? '0.55' : '0.35';
+        svg += '<g fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" opacity="' + op + '">' +
+          '<path d="M 92 ' + (topY-b.arch-4) + ' Q 86 ' + (topY-b.arch-14) + ' 93 ' + (topY-b.arch-23) + '"/>' +
+          '<path d="M 130 ' + (topY-b.arch-6) + ' Q 137 ' + (topY-b.arch-18) + ' 129 ' + (topY-b.arch-28) + '"/>' +
+          '<path d="M 168 ' + (topY-b.arch-4) + ' Q 162 ' + (topY-b.arch-14) + ' 169 ' + (topY-b.arch-22) + '"/>' +
+        '</g>';
+      }
+
+      svg += '<ellipse cx="130" cy="' + (vh-12) + '" rx="108" ry="9" fill="#78350F" opacity="0.14"/>';
+      svg += '<rect x="28" y="' + botY + '" width="204" height="' + botH + '" rx="' + (b.square?6:9) + '" fill="url(#saBotGrad)" stroke="' + crust + '" stroke-width="3"/>';
+      if (b.marbled) svg += '<path d="M 42 ' + (botY+11) + ' Q 76 ' + (botY+5) + ' 112 ' + (botY+13) + ' T 198 ' + (botY+10) + '" fill="none" stroke="#3B1D0A" stroke-width="2.5" opacity="0.32" stroke-linecap="round"/>';
+      if (b.seeds) svg += '<g fill="#FEF3C7" opacity="0.8"><ellipse cx="64" cy="' + (botY+11) + '" rx="2" ry="1"/><ellipse cx="118" cy="' + (botY+12) + '" rx="2" ry="1"/><ellipse cx="174" cy="' + (botY+10) + '" rx="2" ry="1"/></g>';
+
+      layers.forEach(function(l) {
+        var cy = l.y + l.h / 2;
+        if (l.kind === 'cheese') {
+          var ch = cheeseStyles[l.id] || cheeseStyles.american;
+          var oh = l.idx % 2 === 0 ? 22 : 26;
+          var dx1 = l.idx % 2 === 0 ? 64 : 88;
+          var dx2 = l.idx % 2 === 0 ? 186 : 158;
+          var dd1 = isDoubleCheese ? 17 : 10;
+          var dd2 = isDoubleCheese ? 13 : 8;
+          svg += '<path d="M ' + oh + ' ' + l.y + ' L ' + (w-oh) + ' ' + l.y + ' Q ' + (w-oh+5) + ' ' + cy + ' ' + (w-oh) + ' ' + (l.y+l.h) +
+            ' L ' + (dx2+12) + ' ' + (l.y+l.h) + ' Q ' + (dx2+6) + ' ' + (l.y+l.h+dd2) + ' ' + (dx2+1) + ' ' + (l.y+l.h+dd2) + ' Q ' + (dx2-5) + ' ' + (l.y+l.h+dd2) + ' ' + (dx2-10) + ' ' + (l.y+l.h) +
+            ' L ' + (dx1+12) + ' ' + (l.y+l.h) + ' Q ' + (dx1+5) + ' ' + (l.y+l.h+dd1) + ' ' + dx1 + ' ' + (l.y+l.h+dd1) + ' Q ' + (dx1-6) + ' ' + (l.y+l.h+dd1) + ' ' + (dx1-11) + ' ' + (l.y+l.h) +
+            ' L ' + oh + ' ' + (l.y+l.h) + ' Q ' + (oh-5) + ' ' + cy + ' ' + oh + ' ' + l.y + ' Z" fill="' + ch.fill + '" stroke="' + ch.stroke + '" stroke-width="2" stroke-linejoin="round"/>';
+          svg += '<rect x="' + (oh+3) + '" y="' + (l.y+l.h-4) + '" width="' + (w-oh*2-6) + '" height="3" rx="1.5" fill="' + ch.shade + '" opacity="0.7"/>';
+          svg += '<ellipse cx="' + (dx1+1) + '" cy="' + (l.y+l.h+dd1*0.55) + '" rx="1.6" ry="' + Math.max(2,dd1*0.22) + '" fill="#FFFFFF" opacity="0.65"/>';
+          if (ch.rind) svg += '<rect x="' + (oh+1) + '" y="' + (l.y+0.8) + '" width="' + (w-oh*2-2) + '" height="2.4" rx="1" fill="#F5F5F4" opacity="0.9"/>';
+          if (ch.orangeEdge) svg += '<rect x="' + (oh+1) + '" y="' + (l.y+0.8) + '" width="' + (w-oh*2-2) + '" height="2.5" rx="1" fill="#EA580C" opacity="0.75"/>';
+          if (ch.holes) svg += '<g fill="' + ch.stroke + '" opacity="0.28"><ellipse cx="62" cy="' + (l.y+l.h*0.45) + '" rx="4" ry="2.6"/><ellipse cx="118" cy="' + (l.y+l.h*0.55) + '" rx="5" ry="2.8"/><ellipse cx="164" cy="' + (l.y+l.h*0.4) + '" rx="3.4" ry="2.4"/><ellipse cx="204" cy="' + (l.y+l.h*0.52) + '" rx="4.2" ry="2.5"/></g>';
+          if (ch.flecks) svg += '<g><circle cx="52" cy="' + cy + '" r="1.6" fill="#DC2626"/><circle cx="88" cy="' + cy + '" r="1.4" fill="#16A34A"/><circle cx="126" cy="' + cy + '" r="1.5" fill="#DC2626"/><circle cx="162" cy="' + cy + '" r="1.5" fill="#16A34A"/><circle cx="198" cy="' + cy + '" r="1.6" fill="#DC2626"/></g>';
+        } else if (l.id === 'bacon') {
+          svg += '<path d="M 30 ' + (cy+1) + ' Q 52 ' + (cy-6) + ' 76 ' + (cy+1) + ' T 122 ' + (cy+1) + ' T 168 ' + (cy+1) + ' T 214 ' + (cy+1) + ' T 232 ' + cy + '" fill="none" stroke="#7F1D1D" stroke-width="9" stroke-linecap="round"/>' +
+                 '<path d="M 32 ' + (cy+1) + ' Q 52 ' + (cy-6) + ' 76 ' + (cy+1) + ' T 122 ' + (cy+1) + ' T 168 ' + (cy+1) + ' T 214 ' + (cy+1) + ' T 230 ' + cy + '" fill="none" stroke="#B91C1C" stroke-width="5.5" stroke-linecap="round"/>' +
+                 '<path d="M 42 ' + cy + ' Q 62 ' + (cy-4) + ' 84 ' + (cy+1) + ' M 102 ' + (cy-1) + ' Q 124 ' + (cy+3) + ' 148 ' + (cy-1) + ' M 168 ' + cy + ' Q 190 ' + (cy-4) + ' 214 ' + (cy+1) + '" fill="none" stroke="#FECACA" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>';
+        } else if (l.id === 'granny_smith') {
+          [38,84,130,176].forEach(function(x) {
+            svg += '<path d="M ' + x + ' ' + (l.y+l.h) + ' Q ' + (x+22) + ' ' + (l.y-4) + ' ' + (x+44) + ' ' + (l.y+l.h) + ' Z" fill="#ECFCCB" stroke="#4D7C0F" stroke-width="2"/>' +
+                   '<path d="M ' + (x+2) + ' ' + (l.y+l.h-1) + ' Q ' + (x+22) + ' ' + l.y + ' ' + (x+42) + ' ' + (l.y+l.h-1) + '" fill="none" stroke="#65A30D" stroke-width="2.5"/>';
+          });
+        } else if (l.id === 'grilled_onions') {
+          svg += '<rect x="34" y="' + (l.y+1) + '" width="192" height="' + (l.h-1) + '" rx="4" fill="#92400E" opacity="0.28"/>';
+          [38,72,108,144,180,206].forEach(function(x, i) {
+            svg += '<path d="M ' + x + ' ' + (cy+(i%2===0?2:-1)) + ' Q ' + (x+12) + ' ' + (cy-5) + ' ' + (x+26) + ' ' + (cy+1) + '" fill="none" stroke="' + (i%2===0?'#78350F':'#B45309') + '" stroke-width="3.5" stroke-linecap="round"/>';
+          });
+        } else if (l.id === 'tomato') {
+          [36,104,168].forEach(function(x) {
+            svg += '<rect x="' + x + '" y="' + (l.y+1) + '" width="58" height="' + (l.h-1) + '" rx="4" fill="#DC2626" stroke="#991B1B" stroke-width="1.8"/>' +
+                   '<rect x="' + (x+5) + '" y="' + (l.y+3) + '" width="48" height="' + (l.h-5) + '" rx="2.5" fill="#EF4444"/>' +
+                   '<circle cx="' + (x+18) + '" cy="' + cy + '" r="1.4" fill="#FEE2E2"/><circle cx="' + (x+30) + '" cy="' + cy + '" r="1.4" fill="#FEE2E2"/><circle cx="' + (x+42) + '" cy="' + cy + '" r="1.4" fill="#FEE2E2"/>';
+          });
+        } else if (l.id === 'basil') {
+          [34,72,114,156,194].forEach(function(x, i) {
+            svg += '<path d="M ' + x + ' ' + (cy+2) + ' Q ' + (x+16) + ' ' + (i%2===0?l.y-5:l.y-2) + ' ' + (x+34) + ' ' + (cy+1) + ' Q ' + (x+16) + ' ' + (l.y+l.h+2) + ' ' + x + ' ' + (cy+2) + ' Z" fill="' + (i%2===0?'#16A34A':'#15803D') + '" stroke="#14532D" stroke-width="1.4"/>';
+          });
+        } else if (l.id === 'jalapeno') {
+          [36,70,106,142,178,206].forEach(function(x, i) {
+            svg += '<ellipse cx="' + (x+12) + '" cy="' + cy + '" rx="12" ry="' + Math.max(4,l.h/2) + '" fill="' + (i%2===0?'#16A34A':'#22C55E') + '" stroke="#14532D" stroke-width="1.6"/>' +
+                   '<ellipse cx="' + (x+12) + '" cy="' + cy + '" rx="7" ry="' + Math.max(2,l.h/2-2.3) + '" fill="#BBF7D0"/>';
+          });
+        } else if (l.id === 'hot_honey') {
+          svg += '<path d="M 32 ' + cy + ' Q 54 ' + (cy-3) + ' 74 ' + (cy+2) + ' T 118 ' + (cy+1) + ' T 162 ' + (cy+2) + ' T 206 ' + cy + ' T 228 ' + (cy+1) + '" fill="none" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>' +
+                 '<path d="M 92 ' + (cy+1) + ' Q 92 ' + (cy+13) + ' 89 ' + (cy+16) + ' Q 96 ' + (cy+16) + ' 95 ' + (cy+11) + ' Z" fill="#F59E0B"/>';
+        } else if (l.id === 'prosciutto') {
+          svg += '<path d="M 30 ' + (cy+2) + ' C 55 ' + (cy-7) + ', 82 ' + (cy+7) + ', 110 ' + (cy-2) + ' C 138 ' + (cy-8) + ', 168 ' + (cy+7) + ', 196 ' + (cy-1) + ' C 210 ' + (cy-5) + ', 224 ' + (cy+4) + ', 232 ' + (cy+1) + '" fill="none" stroke="#9F1239" stroke-width="8" stroke-linecap="round"/>' +
+                 '<path d="M 30 ' + (cy+2) + ' C 55 ' + (cy-7) + ', 82 ' + (cy+7) + ', 110 ' + (cy-2) + ' C 138 ' + (cy-8) + ', 168 ' + (cy+7) + ', 196 ' + (cy-1) + ' C 210 ' + (cy-5) + ', 224 ' + (cy+4) + ', 232 ' + (cy+1) + '" fill="none" stroke="#FDA4AF" stroke-width="4.8" stroke-linecap="round"/>';
+        } else if (l.id === 'fig_jam') {
+          svg += '<rect x="32" y="' + (l.y+1) + '" width="196" height="' + (l.h-1) + '" rx="3" fill="#581C87" stroke="#3B0764" stroke-width="1.2"/>' +
+                 '<g fill="#E9D5FF" opacity="0.75"><circle cx="52" cy="' + cy + '" r="1"/><circle cx="96" cy="' + cy + '" r="1"/><circle cx="144" cy="' + cy + '" r="1"/><circle cx="192" cy="' + cy + '" r="1"/></g>';
+        } else if (l.id === 'mango_chutney') {
+          svg += '<rect x="32" y="' + (l.y+1) + '" width="196" height="' + (l.h-1) + '" rx="3" fill="#EA580C" stroke="#9A3412" stroke-width="1.2"/>' +
+                 '<g fill="#FDE047"><circle cx="58" cy="' + cy + '" r="1.6"/><circle cx="110" cy="' + cy + '" r="1.6"/><circle cx="164" cy="' + cy + '" r="1.6"/><circle cx="206" cy="' + cy + '" r="1.6"/></g>';
+        } else if (l.id === 'avocado') {
+          [34,78,124,170].forEach(function(x) {
+            svg += '<path d="M ' + x + ' ' + (l.y+l.h) + ' Q ' + (x+26) + ' ' + (l.y-3) + ' ' + (x+54) + ' ' + (l.y+l.h) + ' Z" fill="#A3E635" stroke="#3F6212" stroke-width="1.8"/>' +
+                   '<path d="M ' + (x+5) + ' ' + (l.y+l.h-1) + ' Q ' + (x+26) + ' ' + (l.y+2) + ' ' + (x+48) + ' ' + (l.y+l.h-1) + ' Z" fill="#D9F99D"/>';
+          });
+        } else if (l.id === 'mushrooms') {
+          [36,78,120,162,200].forEach(function(x) {
+            svg += '<rect x="' + (x+11) + '" y="' + cy + '" width="8" height="' + (l.h/2+1) + '" rx="2" fill="#D6C4A8" stroke="#57412A" stroke-width="1.2"/>' +
+                   '<path d="M ' + x + ' ' + (cy+1) + ' Q ' + (x+15) + ' ' + (l.y-4) + ' ' + (x+30) + ' ' + (cy+1) + ' Z" fill="#785A3D" stroke="#3E2A1A" stroke-width="1.5"/>';
+          });
+        } else if (l.id === 'dijon') {
+          svg += '<path d="M 32 ' + cy + ' Q 54 ' + (cy-3) + ' 78 ' + (cy+2) + ' T 126 ' + (cy-1) + ' T 176 ' + (cy+2) + ' T 228 ' + cy + '" fill="none" stroke="#CA8A04" stroke-width="4.8" stroke-linecap="round"/>';
+        } else if (l.id === 'crispy_shallots') {
+          [38,66,94,122,150,178,204].forEach(function(x, i) {
+            svg += '<ellipse cx="' + (x+8) + '" cy="' + (cy+(i%2===0?-1:1)) + '" rx="9" ry="3.6" fill="none" stroke="' + (i%2===0?'#92400E':'#B45309') + '" stroke-width="2.4"/>';
+          });
+        }
+      });
+
+      svg += '<path d="' + topPath + '" fill="url(#saTopGrad)" stroke="' + crust + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+        '<g clip-path="url(#saTopClip)">' +
+          '<ellipse cx="130" cy="' + (topY-b.arch*0.1+6) + '" rx="82" ry="14" fill="' + bt.sheen + '"/>' +
+          '<g stroke="' + tp.grill + '" stroke-width="4.2" stroke-linecap="round" opacity="' + (0.28+t*0.12).toFixed(2) + '">' +
+            '<line x1="60" y1="' + (topY-b.arch) + '" x2="48" y2="' + (topY+topH) + '"/>' +
+            '<line x1="100" y1="' + (topY-b.arch) + '" x2="88" y2="' + (topY+topH) + '"/>' +
+            '<line x1="140" y1="' + (topY-b.arch) + '" x2="128" y2="' + (topY+topH) + '"/>' +
+            '<line x1="180" y1="' + (topY-b.arch) + '" x2="168" y2="' + (topY+topH) + '"/>' +
+            '<line x1="216" y1="' + (topY-b.arch) + '" x2="204" y2="' + (topY+topH) + '"/>' +
+          '</g>';
+      if (b.marbled) svg += '<path d="M 36 ' + (topY+12) + ' Q 80 ' + (topY-4) + ' 130 ' + (topY+14) + ' T 222 ' + (topY+8) + '" fill="none" stroke="#3B1D0A" stroke-width="3" opacity="0.35" stroke-linecap="round"/>';
+      if (b.dimples) svg += '<g fill="' + crust + '" opacity="0.35"><ellipse cx="64" cy="' + (topY+6) + '" rx="6" ry="2.8"/><ellipse cx="110" cy="' + (topY+10) + '" rx="7" ry="3"/><ellipse cx="158" cy="' + (topY+5) + '" rx="6" ry="2.8"/><ellipse cx="198" cy="' + (topY+11) + '" rx="5.5" ry="2.6"/></g>';
+      if (b.seeds) svg += '<g fill="#FEF3C7" opacity="0.9"><ellipse cx="70" cy="' + (topY+4) + '" rx="2.6" ry="1.2"/><ellipse cx="106" cy="' + (topY-1) + '" rx="2.4" ry="1.1"/><ellipse cx="144" cy="' + (topY+2) + '" rx="2.5" ry="1.2"/><ellipse cx="182" cy="' + (topY+6) + '" rx="2.4" ry="1.1"/></g>';
+      if (bt.type === 'salt') svg += '<g fill="#FFFFFF" opacity="0.9"><rect x="78" y="' + (topY+2) + '" width="2.4" height="2.4" transform="rotate(45 78 ' + (topY+2) + ')"/><rect x="132" y="' + (topY-2) + '" width="2.2" height="2.2" transform="rotate(45 132 ' + (topY-2) + ')"/><rect x="176" y="' + (topY+4) + '" width="2.4" height="2.4" transform="rotate(45 176 ' + (topY+4) + ')"/></g>';
+      if (bt.type === 'garlic') svg += '<g fill="#15803D" opacity="0.8"><ellipse cx="74" cy="' + (topY+4) + '" rx="2.4" ry="1.2"/><ellipse cx="118" cy="' + topY + '" rx="2.2" ry="1.1"/><ellipse cx="152" cy="' + (topY+5) + '" rx="2.6" ry="1.2"/><ellipse cx="192" cy="' + (topY+3) + '" rx="2.2" ry="1.1"/></g>';
+      if (bt.type === 'truffle') svg += '<g fill="#292524" opacity="0.65"><circle cx="80" cy="' + (topY+3) + '" r="1.4"/><circle cx="122" cy="' + (topY+1) + '" r="1.6"/><circle cx="148" cy="' + (topY+6) + '" r="1.2"/><circle cx="186" cy="' + (topY+2) + '" r="1.5"/></g>';
+      if (bt.type === 'mayo') svg += '<path d="M 48 ' + (topY+2) + ' Q 130 ' + (topY-b.arch-2) + ' 212 ' + (topY+2) + '" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.48" stroke-linecap="round"/>';
+      svg += '</g></svg>';
+
+      mount.innerHTML = svg;
+      if (chips) {
+        chips.innerHTML =
+          '<span class="stack-chip">' + (layers.length + 2) + ' Layers</span>' +
+          (isDoubleCheese ? '<span class="stack-chip is-double">X2 Melt</span>' : '') +
+          '<span class="stack-chip is-toast">Toast ' + t + '/5</span>';
+      }
+    }
+
     function updateSandwichPreview() {
       var range = document.getElementById('toastRange');
       if (range) selectedToast = Number(range.value);
       var toastNames = ['', 'Light Melt (1)', 'Warm Golden (2)', 'Classic Toast (3)', 'Golden Brown (4)', 'Deep Crust (5)'];
-      var toastColors = ['', '#FDE68A', '#FCD36E', '#F59E0B', '#ECA836', '#B45309'];
       var tEl = document.getElementById('toastLevelText');
       if (tEl) tEl.innerText = toastNames[selectedToast] || 'Golden Brown (4)';
 
-      var facePath = document.getElementById('breadFacePath');
-      if (facePath) facePath.setAttribute('fill', toastColors[selectedToast] || '#ECA836');
+      renderStackedSandwichSvg();
 
       // Human names
       var carbObj = CARBS_LIST.find(function(c) { return c.id === selectedCarb; });
@@ -4145,31 +4886,223 @@
       return s;
     }
 
+    function escapeHtmlText(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeEmailValue(val) {
+      return String(val || '').trim().toLowerCase();
+    }
+
+    function detectOfficeValue(officeVal, displayName) {
+      var exp = String(officeVal || '').trim().toUpperCase();
+      if (exp === 'DTW' || exp.indexOf('DETROIT') !== -1) return 'DTW';
+      if (exp === 'PHX' || exp.indexOf('PHOENIX') !== -1) return 'PHX';
+      if (exp) return exp;
+      var up = String(displayName || '').toUpperCase();
+      if (/(s*DTWs*)|[s*DTWs*]|-s*DTW|DTW/.test(up)) return 'DTW';
+      if (/(s*PHXs*)|[s*PHXs*]|-s*PHX|PHX/.test(up)) return 'PHX';
+      return '';
+    }
+
+    function getEntryTsValue(e, fallbackOrder) {
+      if (typeof e.timestamp === 'number' && !isNaN(e.timestamp) && e.timestamp > 0) return e.timestamp;
+      if (e.date) {
+        var p = Date.parse(String(e.date));
+        if (!isNaN(p)) return p + fallbackOrder;
+      }
+      return fallbackOrder;
+    }
+
+    function setLeaderboardOffice(office) {
+      currentLeaderboardOffice = office || 'ALL';
+      showAllLeaderboardRows = false;
+      document.querySelectorAll('.lb-office-tab').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-office') === currentLeaderboardOffice);
+      });
+      renderLeaderboardTable();
+    }
+
+    function toggleLeaderboardShowAll() {
+      showAllLeaderboardRows = !showAllLeaderboardRows;
+      renderLeaderboardTable();
+    }
+
     function renderLeaderboardTable() {
       var tbody = document.getElementById('leaderboardTableBody');
+      var statsEl = document.getElementById('leaderboardStatsGrid');
+      var podiumEl = document.getElementById('leaderboardPodium');
+      var countEl = document.getElementById('leaderboardCountLabel');
+      var showAllWrap = document.getElementById('leaderboardShowAllWrap');
+      var showAllBtn = document.getElementById('leaderboardShowAllBtn');
       if (!tbody) return;
-      var sorted = leaderboardData.slice().sort(function(a, b) {
-        var scoreDiff = (Number(b.score) || 0) - (Number(a.score) || 0);
-        if (scoreDiff !== 0) return scoreDiff;
-        var timeA = Number(a.timeTaken !== undefined ? a.timeTaken : (a.time !== undefined ? a.time : 999999));
-        var timeB = Number(b.timeTaken !== undefined ? b.timeTaken : (b.time !== undefined ? b.time : 999999));
-        return timeA - timeB;
+
+      var filtered = leaderboardData.filter(function(e) {
+        if (currentLeaderboardOffice === 'ALL') return true;
+        return detectOfficeValue(e.office, e.name) === currentLeaderboardOffice;
       });
 
-      tbody.innerHTML = sorted.map(function(e, i) {
-        var secs = Number(e.timeTaken !== undefined ? e.timeTaken : (e.time !== undefined ? e.time : 0)) || 0;
+      var groups = {};
+      var groupKeys = [];
+      var fastestSolve = Infinity;
+      var fastestSolveHolder = '';
+
+      filtered.forEach(function(e, idx) {
+        var emailNorm = normalizeEmailValue(e.email);
+        var nameKey = String(e.name || 'anonymous').trim().toLowerCase();
+        var key = emailNorm || ('__name__:' + nameKey);
         var scoreVal = Number(e.score) || 0;
-        var accVal = normalizeAccuracyValue(e.accuracy);
-        var cleanDate = formatCleanDate(e.date);
-        return '<tr>' +
-          '<td><strong>#' + (i + 1) + '</strong></td>' +
-          '<td>' + (e.name || 'Anonymous') + '</td>' +
-          '<td><strong>' + scoreVal + ' pts</strong></td>' +
-          '<td>' + secs + 's</td>' +
-          '<td>' + accVal + '%</td>' +
-          '<td>' + cleanDate + '</td>' +
-        '</tr>';
-      }).join('');
+        var timeRaw = Number(e.timeTaken !== undefined ? e.timeTaken : (e.time !== undefined ? e.time : 0)) || 0;
+        var curTime = timeRaw > 0 ? timeRaw : Infinity;
+        var tsVal = getEntryTsValue(e, idx + 1);
+
+        if (timeRaw > 0 && timeRaw < fastestSolve) {
+          fastestSolve = timeRaw;
+          fastestSolveHolder = e.name || 'Anonymous';
+        }
+
+        if (!groups[key]) {
+          groups[key] = {
+            best: e,
+            latest: e,
+            latestTs: tsVal,
+            runs: 1
+          };
+          groupKeys.push(key);
+        } else {
+          groups[key].runs += 1;
+          var prevScore = Number(groups[key].best.score) || 0;
+          var prevTimeRaw = Number(groups[key].best.timeTaken !== undefined ? groups[key].best.timeTaken : (groups[key].best.time !== undefined ? groups[key].best.time : 0)) || 0;
+          var prevTime = prevTimeRaw > 0 ? prevTimeRaw : Infinity;
+          if (scoreVal > prevScore || (scoreVal === prevScore && curTime < prevTime)) {
+            groups[key].best = e;
+          }
+          if (tsVal >= groups[key].latestTs) {
+            groups[key].latest = e;
+            groups[key].latestTs = tsVal;
+          }
+        }
+      });
+
+      var ranked = groupKeys.map(function(key) {
+        var g = groups[key];
+        var dispName = String(g.latest.name || g.best.name || 'Anonymous').trim();
+        var dispOffice = detectOfficeValue(g.latest.office, g.latest.name) || detectOfficeValue(g.best.office, g.best.name);
+        var secs = Number(g.best.timeTaken !== undefined ? g.best.timeTaken : (g.best.time !== undefined ? g.best.time : 0)) || 0;
+        return {
+          displayName: dispName,
+          office: dispOffice,
+          score: Number(g.best.score) || 0,
+          timeTaken: secs,
+          accuracy: normalizeAccuracyValue(g.best.accuracy),
+          difficulty: String(g.best.difficulty || 'Classic (5-Pack)'),
+          totalRuns: g.runs,
+          date: formatCleanDate(g.best.date)
+        };
+      });
+
+      ranked.sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        var ta = a.timeTaken > 0 ? a.timeTaken : 999999;
+        var tb = b.timeTaken > 0 ? b.timeTaken : 999999;
+        return ta - tb;
+      });
+
+      var topScore = ranked.length > 0 ? ranked[0].score : 0;
+      var topScoreHolder = ranked.length > 0 ? ranked[0].displayName : '';
+      var uniqueCount = ranked.length;
+      var totalRuns = filtered.length;
+
+      if (statsEl) {
+        statsEl.innerHTML =
+          '<div class="lb-stat-card">' +
+            '<div class="lb-stat-label">Top Score</div>' +
+            '<div class="lb-stat-value">' + (topScore > 0 ? (topScore.toLocaleString() + ' pts') : '—') + '</div>' +
+            '<div class="lb-stat-sub">' + escapeHtmlText(topScoreHolder || 'No runs yet') + '</div>' +
+          '</div>' +
+          '<div class="lb-stat-card">' +
+            '<div class="lb-stat-label">Fastest Solve</div>' +
+            '<div class="lb-stat-value">' + (fastestSolve < Infinity ? (fastestSolve + 's') : '—') + '</div>' +
+            '<div class="lb-stat-sub">' + (fastestSolve < Infinity ? escapeHtmlText(fastestSolveHolder + ' (across all runs)') : 'Across all logged rounds') + '</div>' +
+          '</div>' +
+          '<div class="lb-stat-card">' +
+            '<div class="lb-stat-label">Coworkers Playing</div>' +
+            '<div class="lb-stat-value">' + uniqueCount + '</div>' +
+            '<div class="lb-stat-sub">' + uniqueCount + ' ' + (uniqueCount === 1 ? 'Coworker' : 'Coworkers') + ' (' + totalRuns + ' ' + (totalRuns === 1 ? 'Total Run' : 'Total Runs') + ')</div>' +
+          '</div>';
+      }
+
+      if (podiumEl) {
+        var top3 = ranked.slice(0, 3);
+        if (top3.length === 0) {
+          podiumEl.innerHTML = '';
+        } else {
+          podiumEl.innerHTML = top3.map(function(p, i) {
+            var cls = i === 0 ? 'first' : (i === 1 ? 'second' : 'third');
+            var rCls = i === 0 ? 'lb-rank-1' : (i === 1 ? 'lb-rank-2' : 'lb-rank-3');
+            var place = i === 0 ? '1st Place' : (i === 1 ? '2nd Place' : '3rd Place');
+            return '<div class="lb-podium-card ' + cls + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+                '<div style="min-width:0;">' +
+                  '<div style="font-size:11px;font-weight:800;color:#78350F;">' + place + '</div>' +
+                  '<div style="font-size:15px;font-weight:900;color:#381504;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtmlText(p.displayName) + '</div>' +
+                  '<div style="font-size:11px;color:#78350F;">' + (p.office ? (escapeHtmlText(p.office) + ' Office · ') : '') + escapeHtmlText(p.difficulty) + '</div>' +
+                '</div>' +
+                '<span class="lb-rank-circle ' + rCls + '">#' + (i + 1) + '</span>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #FDE68A;padding-top:8px;">' +
+                '<div><div style="font-size:10px;color:#78350F;font-weight:700;">Personal Best</div><div style="font-size:18px;font-weight:900;color:#381504;font-variant-numeric:tabular-nums;">' + p.score.toLocaleString() + ' pts</div></div>' +
+                '<div style="text-align:right;font-size:11px;font-variant-numeric:tabular-nums;">' +
+                  '<div style="font-weight:800;color:#381504;">' + p.timeTaken + 's solve</div>' +
+                  '<div style="color:#78350F;">' + p.totalRuns + ' ' + (p.totalRuns === 1 ? 'run' : 'runs') + ' played</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      var visible = showAllLeaderboardRows ? ranked : ranked.slice(0, 10);
+      if (countEl) {
+        countEl.innerText = ranked.length > 0
+          ? ('Showing Top ' + visible.length + ' of ' + uniqueCount + ' unique ' + (uniqueCount === 1 ? 'coworker' : 'coworkers'))
+          : 'No entries in this office yet';
+      }
+
+      if (visible.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:#78350F;font-weight:700;">No runs recorded for this office yet.</td></tr>';
+      } else {
+        tbody.innerHTML = visible.map(function(e, i) {
+          var badgeHtml = i < 3
+            ? ('<span class="lb-rank-circle lb-rank-' + (i + 1) + '">' + (i + 1) + '</span>')
+            : ('<strong>#' + (i + 1) + '</strong>');
+          var officeTag = e.office ? (' <span style="font-size:11px;font-weight:700;color:#78350F;">· ' + escapeHtmlText(e.office) + '</span>') : '';
+          return '<tr>' +
+            '<td>' + badgeHtml + '</td>' +
+            '<td><strong>' + escapeHtmlText(e.displayName) + '</strong>' + officeTag + '</td>' +
+            '<td>' + escapeHtmlText(e.difficulty) + '</td>' +
+            '<td><strong style="font-variant-numeric:tabular-nums;">' + e.score.toLocaleString() + ' pts</strong></td>' +
+            '<td style="font-variant-numeric:tabular-nums;">' + e.timeTaken + 's</td>' +
+            '<td style="font-variant-numeric:tabular-nums;">' + e.accuracy + '%</td>' +
+            '<td style="font-variant-numeric:tabular-nums;">' + e.totalRuns + ' ' + (e.totalRuns === 1 ? 'run' : 'runs') + '</td>' +
+            '<td>' + escapeHtmlText(e.date) + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      if (showAllWrap && showAllBtn) {
+        if (ranked.length > 10) {
+          showAllWrap.style.display = 'block';
+          showAllBtn.innerText = showAllLeaderboardRows ? 'Show Top 10 Only' : ('Show All ' + ranked.length + ' Coworkers');
+        } else {
+          showAllWrap.style.display = 'none';
+        }
+      }
     }
 
     function saveLocalState() {
@@ -4181,9 +5114,20 @@
       } catch (e) {}
     }
 
+    var activeUserEmail = '';
+
     function loadLocalState() {
       try {
         if (!window.localStorage) return;
+        var savedName = localStorage.getItem('melt_scramble_player_name');
+        var savedEmail = localStorage.getItem('melt_scramble_player_email');
+        var savedOffice = localStorage.getItem('melt_scramble_player_office');
+        var nameEl = document.getElementById('playerNameInput');
+        var officeEl = document.getElementById('playerOfficeInput');
+        if (nameEl && savedName) nameEl.value = savedName;
+        if (savedEmail) activeUserEmail = String(savedEmail).trim().toLowerCase();
+        if (officeEl && savedOffice) officeEl.value = savedOffice;
+
         var lbRaw = localStorage.getItem('melt_scramble_leaderboard_v1');
         if (lbRaw) {
           var parsedLb = JSON.parse(lbRaw);
@@ -4211,8 +5155,19 @@
       renderHallOfFameTable();
       renderLeaderboardTable();
 
-      // Check Google Apps Script server data
+      // Silently capture active Workspace user email behind the scenes
       if (window.google && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(email) {
+            if (email) {
+              activeUserEmail = String(email).trim().toLowerCase();
+              try {
+                if (window.localStorage) localStorage.setItem('melt_scramble_player_email', activeUserEmail);
+              } catch (err) {}
+            }
+          })
+          .getActiveUserEmail();
+
         google.script.run
           .withSuccessHandler(function(data) {
             if (data && data.leaderboard && data.leaderboard.length > 0) {
